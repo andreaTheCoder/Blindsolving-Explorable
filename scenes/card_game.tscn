@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cks3rmodi5gl2"]
+
+[ext_resource type="PackedScene" uid="uid://bi3mg1ro5msjr" path="res://scenes/card.tscn" id="1_hvbmy"]
+
+[node name="Card Game" type="Control" unique_id=296895715]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=140728585]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "reset (r)"
+
+[node name="Cards" type="Node" parent="." unique_id=1369742786]
+
+[node name="card 5" parent="Cards" unique_id=231455991 instance=ExtResource("1_hvbmy")]
+
+[node name="card 4" parent="Cards" unique_id=118120655 instance=ExtResource("1_hvbmy")]
+
+[node name="card 3" parent="Cards" unique_id=1429635617 instance=ExtResource("1_hvbmy")]
+
+[node name="card 2" parent="Cards" unique_id=1050132882 instance=ExtResource("1_hvbmy")]
+
+[node name="card 1" parent="Cards" unique_id=1100050085 instance=ExtResource("1_hvbmy")]

@@ -2,3 +2,6 @@ res://scenes/start.tscn
 res://scenes/card.tscn
 res://scripts/card.gd
 res://autoloads/scene_manager.tscn
+res://scenes/cutscene_tutorial.tscn
+res://scripts/ui/tutorial.gd
+res://scenes/card_game.tscn
