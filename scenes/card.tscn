@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bi3mg1ro5msjr"]
+
+[ext_resource type="Script" uid="uid://340d7100mpt2" path="res://scripts/card.gd" id="1_d81rb"]
+
+[node name="card" type="Control" unique_id=231455991 node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1.0
+offset_bottom = 45.0
+script = ExtResource("1_d81rb")
+number = 3
+label = NodePath("Label")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1975368876]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 181.0
+
+[node name="Label" type="Label" parent="." unique_id=802459234]
+layout_mode = 0
+offset_left = -99.0
+offset_top = 1.0
+offset_right = 238.0
+offset_bottom = 190.0
+text = "if you see
+this there 
+is a bug 
+sad"
+horizontal_alignment = 1
