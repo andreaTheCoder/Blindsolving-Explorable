@@ -1,0 +1,4 @@
+res://resources/fade_sine.tres
+res://scenes/card.tscn
+res://scripts/card.gd
+res://resources/default.tres
