@@ -27,17 +27,21 @@ grow_horizontal = 2
 size_flags_horizontal = 2
 size_flags_vertical = 2
 text = "dashkfkjdhs"
+horizontal_alignment = 1
 
 [node name="NextButton" type="Button" parent="CanvasLayer/Control" unique_id=421598177]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -77.0
+offset_left = -38.5
 offset_top = -53.0
-grow_horizontal = 0
+offset_right = 38.5
+grow_horizontal = 2
 grow_vertical = 0
 text = "next
 "
+
+[connection signal="pressed" from="CanvasLayer/Control/NextButton" to="." method="goToNextSlide"]
