@@ -1,0 +1,4 @@
+res://scenes/splash_screen.tscn
+res://resources/fade_sine.tres
+res://scenes/start.tscn
+res://scripts/ui/start_screen.gd
