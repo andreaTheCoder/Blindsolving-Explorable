@@ -1,4 +1,4 @@
-res://resources/fade_sine.tres
+res://scenes/start.tscn
 res://scenes/card.tscn
 res://scripts/card.gd
-res://resources/default.tres
+res://autoloads/scene_manager.tscn

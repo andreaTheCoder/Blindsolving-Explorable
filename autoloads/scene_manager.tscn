@@ -64,6 +64,7 @@ offset_left = -134.0
 offset_top = -98.0
 offset_right = 1405.0
 offset_bottom = 829.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1823561979]
