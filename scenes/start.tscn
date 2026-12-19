@@ -28,13 +28,17 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -408.5
-offset_top = -204.5
+offset_top = -169.0
 offset_right = 408.5
-offset_bottom = 99.0
+offset_bottom = 169.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 4
+
+[node name="Spacer3" type="Control" parent="CanvasLayer/VB" unique_id=1451957996]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="CanvasLayer/VB" unique_id=560850095]
 custom_minimum_size = Vector2(0, 300)
