@@ -1,4 +1,10 @@
+res://scenes/splash_screen.tscn
 res://resources/fade_sine.tres
-res://scenes/card.tscn
-res://scripts/card.gd
+res://scenes/start.tscn
+res://scripts/ui/start_screen.gd
+res://scenes/cutscene_tutorial.tscn
+res://scripts/ui/tutorial.gd
+res://autoloads/debug.tscn
+res://autoloads/debug.gd
 res://resources/default.tres
+res://scenes/rounded_corners.gdshader

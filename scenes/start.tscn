@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://1oudns23ey8i" path="res://scenes/settings.tscn" id="2_u80x2"]
 [ext_resource type="LabelSettings" uid="uid://c834cw4jmnw22" path="res://resources/TitleLabel.tres" id="3_bodal"]
 [ext_resource type="PackedScene" uid="uid://wnb01h1hf6uf" path="res://scenes/credits.tscn" id="3_kdmts"]
+[ext_resource type="VideoStream" uid="uid://c8o2qgbot8lid" path="res://art/andrea's blind video.ogv" id="5_0auqf"]
 
 [node name="start" type="Node2D" unique_id=1507737572 node_paths=PackedStringArray("credits_button", "credits")]
 script = ExtResource("1_jaeev")
@@ -34,6 +35,19 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 4
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="CanvasLayer/VB" unique_id=560850095]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+ratio = 1.7778
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer/VB/AspectRatioContainer" unique_id=752431373]
+layout_mode = 2
+stream = ExtResource("5_0auqf")
+autoplay = true
+expand = true
 
 [node name="StartTitle" type="Label" parent="CanvasLayer/VB" unique_id=1473852021]
 layout_mode = 2
