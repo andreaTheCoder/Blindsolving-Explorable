@@ -1,18 +1,23 @@
 [gd_scene format=3 uid="uid://bi3mg1ro5msjr"]
 
 [ext_resource type="Script" uid="uid://340d7100mpt2" path="res://scripts/card.gd" id="1_d81rb"]
+[ext_resource type="Theme" uid="uid://dn4leoiqtpx61" path="res://resources/default.tres" id="2_6u4wf"]
 
-[node name="card" type="Control" unique_id=231455991 node_paths=PackedStringArray("label", "color_rect")]
+[node name="card" type="Control" unique_id=1314365871 node_paths=PackedStringArray("label", "color_rect")]
+custom_minimum_size = Vector2(136, 181)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 136.0
+offset_bottom = 181.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("1_d81rb")
 number = 3
 label = NodePath("Label")
 color_rect = NodePath("ColorRect")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1975368876]
-layout_mode = 1
-anchors_preset = 8
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -23,6 +28,7 @@ offset_right = 68.0
 offset_bottom = 90.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_6u4wf")
 
 [node name="Label" type="Label" parent="." unique_id=802459234]
 layout_mode = 1
@@ -31,9 +37,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -168.5
+offset_left = -78.5
 offset_top = -94.5
-offset_right = 168.5
+offset_right = 78.5
 offset_bottom = 94.5
 grow_horizontal = 2
 grow_vertical = 2

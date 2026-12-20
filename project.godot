@@ -39,6 +39,7 @@ window/stretch/mode="viewport"
 
 [gui]
 
+theme/default_font_multichannel_signed_distance_field=true
 theme/custom="uid://dn4leoiqtpx61"
 
 [input]
