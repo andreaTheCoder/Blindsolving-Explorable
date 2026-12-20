@@ -2,7 +2,7 @@ extends GridContainer
 
 @export var number_of_cards : int = 5
 @export var move_count_label: Label
-@export var is_cycle_break : bool = true
+@export var is_do_max_cycle : bool = true
 
 var card : PackedScene = preload("res://scenes/card.tscn")
 var card_array : Array
@@ -35,8 +35,8 @@ func spawn_cards() -> void:
 			var random_number : int = randi_range(0, random_card_num.size()-1)
 			default_card_number_array.append(random_card_num[random_number])
 			random_card_num.pop_at(random_number)
-		if is_cycle_break:
-			if check_if_cycle_break(1) == number_of_cards:
+		if is_do_max_cycle:
+			if check_if_max_cycle(1) == number_of_cards:
 				break
 		else:
 			break
@@ -52,7 +52,7 @@ func spawn_cards() -> void:
 	set_card_numbers()
 
 
-func check_if_cycle_break(number_to_check : int) -> int:
+func check_if_max_cycle(number_to_check : int) -> int:
 	var old_number : int = default_card_number_array[number_to_check - 1]
 	var new_number : int = default_card_number_array[default_card_number_array[number_to_check - 1] - 1]
 	if new_number == 1:
@@ -61,7 +61,11 @@ func check_if_cycle_break(number_to_check : int) -> int:
 		else:
 			return 2
 	else:
-		return check_if_cycle_break(new_number) + 1
+		return check_if_max_cycle(new_number) + 1
+
+
+func check_if_cycle_break(array : Array) -> void:
+	var cycle_break_check_card_number_array : Array
 
 
 func spawn_labels() -> void:
@@ -114,6 +118,6 @@ func finish_check() -> void:
 		if not card_number_array[i] == i + 1:
 			return
 	move_count_label.text = "You solve it in " + str(number_of_moves) + " moves!"
-	if is_cycle_break and number_of_moves > number_of_cards - 1:
+	if is_do_max_cycle and number_of_moves > number_of_cards - 1:
 		move_count_label.text += "\n You could have solved it in " + str(number_of_cards - 1) + " moves"
 	solved = true
