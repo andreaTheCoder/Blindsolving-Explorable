@@ -53,9 +53,13 @@ func spawn_cards() -> void:
 
 
 func check_if_cycle_break(number_to_check : int) -> int:
+	var old_number : int = default_card_number_array[number_to_check - 1]
 	var new_number : int = default_card_number_array[default_card_number_array[number_to_check - 1] - 1]
 	if new_number == 1:
-		return 1
+		if old_number == 1:
+			return 1
+		else:
+			return 2
 	else:
 		return check_if_cycle_break(new_number) + 1
 
