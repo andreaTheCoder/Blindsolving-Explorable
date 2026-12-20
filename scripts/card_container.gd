@@ -2,7 +2,7 @@ extends GridContainer
 
 @export var number_of_cards : int = 5
 @export var move_count_label: Label
-@export var is_cycle_break : bool = false
+@export var is_cycle_break : bool = true
 
 var card : PackedScene = preload("res://scenes/card.tscn")
 var card_array : Array
@@ -94,6 +94,9 @@ func set_card_numbers() -> void:
 func _reset_button() -> void:
 	for i in number_of_cards:
 		card_number_array[i] = default_card_number_array[i]
+	move_count_label.text = ""
+	solved = false
+	number_of_moves = 0
 	set_card_numbers()
 
 
@@ -107,4 +110,6 @@ func finish_check() -> void:
 		if not card_number_array[i] == i + 1:
 			return
 	move_count_label.text = "You solve it in " + str(number_of_moves) + " moves!"
+	if is_cycle_break and number_of_moves > number_of_cards - 1:
+		move_count_label.text += "\n You could have solved it in " + str(number_of_cards - 1) + " moves"
 	solved = true

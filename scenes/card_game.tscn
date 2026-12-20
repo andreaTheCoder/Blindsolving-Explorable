@@ -46,5 +46,6 @@ offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "If you see this, punch the air and say cowabunga :D"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="Reset Button" to="Card + Label Container" method="_reset_button"]
