@@ -2,6 +2,7 @@ extends GridContainer
 
 @export var number_of_cards : int = 5
 @export var move_count_label: Label
+@export var is_cycle_break : bool = false
 
 var card : PackedScene = preload("res://scenes/card.tscn")
 var card_array : Array
@@ -10,6 +11,7 @@ var card_number_array : Array
 var selected_card_position : int
 var number_of_moves : int = 0
 var solved : bool = false
+
 
 func _ready() -> void:
 	columns = number_of_cards
@@ -21,27 +23,42 @@ func _ready() -> void:
 func spawn_cards() -> void:
 	move_count_label.text = ""
 	number_of_moves = 0
-	default_card_number_array = []
 	card_array = []
 	selected_card_position = number_of_cards
-	var random_card_num : Array
-	for i in number_of_cards:
-		random_card_num.append(i+1)
-	var first_card_number : int
+	
+	while true:
+		default_card_number_array = []
+		var random_card_num : Array
+		for i in number_of_cards:
+			random_card_num.append(i+1)
+		for i in number_of_cards:
+			var random_number : int = randi_range(0, random_card_num.size()-1)
+			default_card_number_array.append(random_card_num[random_number])
+			random_card_num.pop_at(random_number)
+		if is_cycle_break:
+			if check_if_cycle_break(1) == number_of_cards:
+				break
+		else:
+			break
+	
+	
 	for i in number_of_cards:
 		var new_card : Node = card.instantiate()
-		card_array.append(new_card)
 		new_card.name = str(i)
 		new_card.self_position = i
-		var random_number : int = randi_range(0, random_card_num.size()-1)
-		default_card_number_array.append(random_card_num[random_number])
-		if i == 0:
-			first_card_number = random_card_num[random_number]
-		random_card_num.pop_at(random_number)
-		new_card.position_one = first_card_number
-		add_child(new_card)
+		card_array.append(new_card)
+		add_child(card_array[i])
 		card_number_array.append(default_card_number_array[i])
 	set_card_numbers()
+
+
+func check_if_cycle_break(number_to_check : int) -> int:
+	var new_number : int = default_card_number_array[default_card_number_array[number_to_check - 1] - 1]
+	if new_number == 1:
+		return 1
+	else:
+		return check_if_cycle_break(new_number) + 1
+
 
 func spawn_labels() -> void:
 	for i in number_of_cards:
@@ -67,7 +84,6 @@ func change_card_selection(card_position : int) -> void:
 				card_array[selected_card_position].color_rect.color = Color.WHITE
 			card_array[card_position].color_rect.color = Color.CHARTREUSE
 			selected_card_position = card_position
-		print(default_card_number_array)
 
 
 func set_card_numbers() -> void:
