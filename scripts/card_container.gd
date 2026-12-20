@@ -1,30 +1,94 @@
 extends GridContainer
+
 @export var number_of_cards : int = 5
+@export var move_count_label: Label
+
 var card : PackedScene = preload("res://scenes/card.tscn")
-# Called when the node enters the scene tree for the first time.
+var card_array : Array
+var default_card_number_array : Array
+var card_number_array : Array
+var selected_card_position : int
+var number_of_moves : int = 0
+var solved : bool = false
+
 func _ready() -> void:
 	columns = number_of_cards
+	spawn_cards()
+	spawn_labels()
+	EventBus.Card_Switch.connect(change_card_selection)
+
+
+func spawn_cards() -> void:
+	move_count_label.text = ""
+	number_of_moves = 0
+	default_card_number_array = []
+	card_array = []
+	selected_card_position = number_of_cards
 	var random_card_num : Array
 	for i in number_of_cards:
 		random_card_num.append(i+1)
 	var first_card_number : int
 	for i in number_of_cards:
 		var new_card : Node = card.instantiate()
-		new_card.current_position = i
+		card_array.append(new_card)
+		new_card.name = str(i)
+		new_card.self_position = i
 		var random_number : int = randi_range(0, random_card_num.size()-1)
-		new_card.self_number = random_card_num[random_number]
+		default_card_number_array.append(random_card_num[random_number])
 		if i == 0:
 			first_card_number = random_card_num[random_number]
 		random_card_num.pop_at(random_number)
 		new_card.position_one = first_card_number
 		add_child(new_card)
+		card_number_array.append(default_card_number_array[i])
+	set_card_numbers()
+
+func spawn_labels() -> void:
 	for i in number_of_cards:
 		var new_label : Label = Label.new()
 		new_label.text = char(65 + i)
 		new_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		new_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		add_child(new_label)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+
+func change_card_selection(card_position : int) -> void:
+	if not solved:
+		if card_position == selected_card_position:
+			var card_zero : int = card_number_array[0]
+			card_number_array[0] = card_number_array[card_position]
+			card_number_array[card_position] = card_zero
+			set_card_numbers()
+			card_array[selected_card_position].color_rect.color = Color.WHITE
+			selected_card_position = number_of_cards
+			number_of_moves += 1
+			finish_check()
+		else:
+			if not selected_card_position == number_of_cards:
+				card_array[selected_card_position].color_rect.color = Color.WHITE
+			card_array[card_position].color_rect.color = Color.CHARTREUSE
+			selected_card_position = card_position
+		print(default_card_number_array)
+
+
+func set_card_numbers() -> void:
+	for i in number_of_cards:
+		card_array[i].label.text = str(card_number_array[i])
+
+
+func _reset_button() -> void:
+	for i in number_of_cards:
+		card_number_array[i] = default_card_number_array[i]
+	set_card_numbers()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("reset"):
+		_reset_button()
+
+
+func finish_check() -> void:
+	for i in number_of_cards:
+		if not card_number_array[i] == i + 1:
+			return
+	move_count_label.text = "You solve it in " + str(number_of_moves) + " moves!"
+	solved = true
