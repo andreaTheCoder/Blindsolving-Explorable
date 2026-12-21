@@ -31,7 +31,9 @@ grow_horizontal = 2
 grow_vertical = 2
 columns = 5
 script = ExtResource("1_mejnq")
+number_of_cards = 100
 move_count_label = NodePath("../Move Count Label")
+cycle_type = 2
 
 [node name="Move Count Label" type="Label" parent="." unique_id=442745705]
 layout_mode = 1
