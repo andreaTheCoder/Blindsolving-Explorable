@@ -7,40 +7,28 @@ script = ExtResource("1_a6fc2")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1232120192]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=694048804]
-layout_mode = 3
+[node name="Control" type="MarginContainer" parent="CanvasLayer" unique_id=923575187]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
 
 [node name="YapLabel" type="Label" parent="CanvasLayer/Control" unique_id=1213479873]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -363.5
-offset_right = 363.5
-offset_bottom = 67.0
-grow_horizontal = 2
+layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 2
 text = "dashkfkjdhs"
 horizontal_alignment = 1
 
 [node name="NextButton" type="Button" parent="CanvasLayer/Control" unique_id=421598177]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -38.5
-offset_top = -53.0
-offset_right = 38.5
-grow_horizontal = 2
-grow_vertical = 0
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
 text = "next
 "
 

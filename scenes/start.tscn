@@ -4,10 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://1oudns23ey8i" path="res://scenes/settings.tscn" id="2_u80x2"]
 [ext_resource type="LabelSettings" uid="uid://c834cw4jmnw22" path="res://resources/TitleLabel.tres" id="3_bodal"]
 [ext_resource type="PackedScene" uid="uid://wnb01h1hf6uf" path="res://scenes/credits.tscn" id="3_kdmts"]
-[ext_resource type="VideoStream" uid="uid://c8o2qgbot8lid" path="res://resources/andrea's blind video.ogv" id="5_0auqf"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_0auqf"]
-font_size = 36
+[ext_resource type="VideoStream" uid="uid://bbngut805iuh" path="res://resources/ScreenRecording_12-18-2026 16-43-18_1 (1).ogv" id="5_y16t7"]
+[ext_resource type="LabelSettings" uid="uid://cy4kqb018ears" path="res://resources/LabelDefault.tres" id="6_y16t7"]
 
 [node name="start" type="Node2D" unique_id=1507737572 node_paths=PackedStringArray("start_button", "credits_button", "credits")]
 script = ExtResource("1_jaeev")
@@ -58,17 +56,20 @@ ratio = 1.7778
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/AspectRatioContainer" unique_id=752431373]
 layout_mode = 2
-stream = ExtResource("5_0auqf")
+stream = ExtResource("5_y16t7")
 volume_db = -9.4
-speed_scale = 2.055
+speed_scale = 2.218
 autoplay = true
 expand = true
+loop = true
+buffering_msec = 400
 
 [node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/AspectRatioContainer" unique_id=1380863446]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "x2 speed "
+label_settings = ExtResource("6_y16t7")
 
 [node name="Control" type="Control" parent="CanvasLayer/MarginContainer/VB/HBoxContainer" unique_id=1774524847]
 custom_minimum_size = Vector2(30, 0)
@@ -84,7 +85,7 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 0
 text = "We'll Teach You!!"
-label_settings = SubResource("LabelSettings_0auqf")
+label_settings = ExtResource("6_y16t7")
 
 [node name="StartButton" type="Button" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer" unique_id=688141163]
 layout_mode = 2

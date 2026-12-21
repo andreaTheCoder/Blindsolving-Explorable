@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cy4kqb018ears"]
+
+[ext_resource type="FontFile" uid="uid://bya25yvbeg1c8" path="res://resources/PlaypenSansThai-VariableFont_wght.ttf" id="1_1551k"]
+
+[resource]
+font = ExtResource("1_1551k")
+font_size = 36
