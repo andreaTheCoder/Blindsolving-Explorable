@@ -1,0 +1,10 @@
+[gd_resource type="VisualShader" format=3 uid="uid://cnlk0msd33f2n"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_apox5"]
+input_name = "time"
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/vertex/1/node = SubResource("VisualShaderNodeInput_apox5")
+nodes/vertex/1/position = Vector2(79, 260.5)
