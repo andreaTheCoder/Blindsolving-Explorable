@@ -2,7 +2,7 @@ extends GridContainer
 
 @export var number_of_cards : int = 5
 @export var move_count_label: Label
-@export var is_do_max_cycle : bool = true
+@export_enum("none", "max cycle", "cycle break", "no cycle break",) var cycle_type : int
 
 var card : PackedScene = preload("res://scenes/card.tscn")
 var card_array : Array
@@ -15,18 +15,17 @@ var solved : bool = false
 
 func _ready() -> void:
 	columns = number_of_cards
-	spawn_cards()
-	spawn_labels()
+	spawn_the_everything()
 	EventBus.Card_Switch.connect(change_card_selection)
 
 
-func spawn_cards() -> void:
+func spawn_the_everything() -> void:
 	move_count_label.text = ""
-	number_of_moves = 0
-	card_array = []
 	selected_card_position = number_of_cards
 	
 	while true:
+		number_of_moves = 0
+		card_number_array = []
 		default_card_number_array = []
 		var random_card_num : Array
 		for i in number_of_cards:
@@ -35,13 +34,38 @@ func spawn_cards() -> void:
 			var random_number : int = randi_range(0, random_card_num.size()-1)
 			default_card_number_array.append(random_card_num[random_number])
 			random_card_num.pop_at(random_number)
-		if is_do_max_cycle:
-			if check_if_max_cycle(1) == number_of_cards:
-				break
-		else:
+		for i in number_of_cards:
+			card_number_array.append(default_card_number_array[i])
+		if check_cycle_type() == cycle_type or cycle_type == 0:
 			break
-	
-	
+	number_of_moves = 0
+	spawn_cards()
+	spawn_labels()
+
+
+func check_cycle_type() -> int:
+	if card_number_array[0] == 1:
+		return -1
+	var card_zero : int = card_number_array[0] - 1
+	var changing_card : int = card_number_array[card_zero]
+	card_number_array.pop_at(0)
+	card_number_array.insert(0, changing_card)
+	card_number_array.pop_at(card_zero)
+	card_number_array.insert(card_zero, card_zero + 1)
+	number_of_moves += 1
+	if finish_check(false):
+		if number_of_moves == number_of_cards - 1:
+			return 1
+		else:
+			return 3
+	elif card_number_array[0] == 1:
+		return 2
+	else:
+		return check_cycle_type()
+
+
+func spawn_cards() -> void:
+	card_number_array = []
 	for i in number_of_cards:
 		var new_card : Node = card.instantiate()
 		new_card.name = str(i)
@@ -52,29 +76,13 @@ func spawn_cards() -> void:
 	set_card_numbers()
 
 
-func check_if_max_cycle(number_to_check : int) -> int:
-	var old_number : int = default_card_number_array[number_to_check - 1]
-	var new_number : int = default_card_number_array[default_card_number_array[number_to_check - 1] - 1]
-	if new_number == 1:
-		if old_number == 1:
-			return 1
-		else:
-			return 2
-	else:
-		return check_if_max_cycle(new_number) + 1
-
-
-func check_if_cycle_break(array : Array) -> void:
-	var cycle_break_check_card_number_array : Array
-
-
 func spawn_labels() -> void:
 	for i in number_of_cards:
 		var new_label : Label = Label.new()
 		new_label.text = char(65 + i)
 		new_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		new_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-
+		add_child(new_label)
 
 func change_card_selection(card_position : int) -> void:
 	if not solved:
@@ -86,7 +94,7 @@ func change_card_selection(card_position : int) -> void:
 			card_array[selected_card_position].color_rect.color = Color.WHITE
 			selected_card_position = number_of_cards
 			number_of_moves += 1
-			finish_check()
+			finish_check(true)
 		else:
 			if not selected_card_position == number_of_cards:
 				card_array[selected_card_position].color_rect.color = Color.WHITE
@@ -113,11 +121,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_reset_button()
 
 
-func finish_check() -> void:
+func finish_check(is_text : bool) -> bool:
 	for i in number_of_cards:
 		if not card_number_array[i] == i + 1:
-			return
-	move_count_label.text = "You solve it in " + str(number_of_moves) + " moves!"
-	if is_do_max_cycle and number_of_moves > number_of_cards - 1:
-		move_count_label.text += "\n You could have solved it in " + str(number_of_cards - 1) + " moves"
-	solved = true
+			return false
+	if is_text:
+		move_count_label.text = "You solve it in " + str(number_of_moves) + " moves!"
+		#if is_do_max_cycle and number_of_moves > number_of_cards - 1:
+		#	move_count_label.text += "\n You could have solved it in " + str(number_of_cards - 1) + " moves"
+		solved = true
+	return true
