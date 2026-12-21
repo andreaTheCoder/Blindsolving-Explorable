@@ -1,14 +1,14 @@
 
 extends Node2D
 
-@onready var yap_label: Label = $CanvasLayer/Control/YapLabel
-@onready var next_button: Button = $CanvasLayer/Control/NextButton
+@export var yap_label: Label
+@export var next_button: Button
 
 var current_step : int = 0
 
 var tutorial_data : Array = [
 	{
-		"text":"you are an avid nature photographer",
+		"text":"you are an avid nature photographer\n Line break!!!! \n Linebreakk!!",
 	},
 	{
 		"text":"too bad you are BROKE!!!",
