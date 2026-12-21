@@ -107,18 +107,14 @@ func set_card_numbers() -> void:
 		card_array[i].label.text = str(card_number_array[i])
 
 
-func _reset_button() -> void:
-	for i in number_of_cards:
-		card_number_array[i] = default_card_number_array[i]
-	move_count_label.text = ""
-	solved = false
-	number_of_moves = 0
-	set_card_numbers()
+
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset"):
-		_reset_button()
+		_on_button_pressed("Reset")
+	elif event.is_action_pressed("swap") and not swap_button.disabled:
+		_on_button_pressed("Swap")
 
 
 func finish_check(is_text : bool) -> bool:
