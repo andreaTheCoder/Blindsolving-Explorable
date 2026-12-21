@@ -41,6 +41,7 @@ window/stretch/mode="viewport"
 
 theme/default_font_multichannel_signed_distance_field=true
 theme/custom="uid://dn4leoiqtpx61"
+theme/custom_font="uid://jh5owx4qbros"
 
 [input]
 

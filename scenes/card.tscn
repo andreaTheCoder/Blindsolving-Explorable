@@ -12,7 +12,6 @@ offset_bottom = 181.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_d81rb")
-number = 3
 label = NodePath("Label")
 color_rect = NodePath("ColorRect")
 
