@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dl6fsltd4e43y" path="res://scripts/ui/tutorial.gd" id="1_a6fc2"]
 
-[node name="Tutorial" type="Node2D" unique_id=965549165]
+[node name="Tutorial" type="Node2D" unique_id=965549165 node_paths=PackedStringArray("yap_label", "next_button")]
 script = ExtResource("1_a6fc2")
+yap_label = NodePath("CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/YapLabel")
+next_button = NodePath("CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/NextButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1232120192]
 
@@ -18,18 +20,34 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="YapLabel" type="Label" parent="CanvasLayer/Control" unique_id=1213479873]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=340979998]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer" unique_id=182892522]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/PanelContainer" unique_id=1714593891]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 10
+
+[node name="YapLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer" unique_id=1213479873]
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 2
-text = "dashkfkjdhs"
-horizontal_alignment = 1
+text = "dashkfkjdhs
 
-[node name="NextButton" type="Button" parent="CanvasLayer/Control" unique_id=421598177]
+"
+
+[node name="NextButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer" unique_id=421598177]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "next
 "
 
-[connection signal="pressed" from="CanvasLayer/Control/NextButton" to="." method="goToNextSlide"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/NextButton" to="." method="goToNextSlide"]
