@@ -4,11 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://1oudns23ey8i" path="res://scenes/settings.tscn" id="2_u80x2"]
 [ext_resource type="LabelSettings" uid="uid://c834cw4jmnw22" path="res://resources/TitleLabel.tres" id="3_bodal"]
 [ext_resource type="PackedScene" uid="uid://wnb01h1hf6uf" path="res://scenes/credits.tscn" id="3_kdmts"]
-[ext_resource type="VideoStream" uid="uid://c8o2qgbot8lid" path="res://art/andrea's blind video.ogv" id="5_0auqf"]
+[ext_resource type="VideoStream" uid="uid://c8o2qgbot8lid" path="res://resources/andrea's blind video.ogv" id="5_0auqf"]
 
-[node name="start" type="Node2D" unique_id=1507737572 node_paths=PackedStringArray("credits_button", "credits")]
+[sub_resource type="LabelSettings" id="LabelSettings_0auqf"]
+font_size = 36
+
+[node name="start" type="Node2D" unique_id=1507737572 node_paths=PackedStringArray("start_button", "credits_button", "credits")]
 script = ExtResource("1_jaeev")
-credits_button = NodePath("CanvasLayer/VB/CreditsButton")
+start_button = NodePath("CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer/StartButton")
+credits_button = NodePath("CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer/CreditsButton")
 credits = NodePath("Credits")
 
 [node name="Credits" parent="." unique_id=763178605 instance=ExtResource("3_kdmts")]
@@ -21,60 +25,76 @@ visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1354601927]
 
-[node name="VB" type="VBoxContainer" parent="CanvasLayer" unique_id=1722264302]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -408.5
-offset_top = -169.0
-offset_right = 408.5
-offset_bottom = 169.0
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1161347462]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VB" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1722264302]
+layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 4
 
-[node name="Spacer3" type="Control" parent="CanvasLayer/VB" unique_id=1451957996]
-custom_minimum_size = Vector2(0, 48)
+[node name="StartTitle" type="Label" parent="CanvasLayer/MarginContainer/VB" unique_id=1473852021]
 layout_mode = 2
+text = "How is solving a cube BLIND possible?"
+label_settings = ExtResource("3_bodal")
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="CanvasLayer/VB" unique_id=560850095]
-custom_minimum_size = Vector2(0, 300)
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VB" unique_id=967775070]
 layout_mode = 2
-size_flags_horizontal = 17
+size_flags_vertical = 3
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="CanvasLayer/MarginContainer/VB/HBoxContainer" unique_id=560850095]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
 size_flags_vertical = 3
 ratio = 1.7778
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer/VB/AspectRatioContainer" unique_id=752431373]
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/AspectRatioContainer" unique_id=752431373]
 layout_mode = 2
 stream = ExtResource("5_0auqf")
+volume_db = -9.4
+speed_scale = 2.055
 autoplay = true
 expand = true
 
-[node name="StartTitle" type="Label" parent="CanvasLayer/VB" unique_id=1473852021]
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/AspectRatioContainer" unique_id=1380863446]
 layout_mode = 2
-text = "Demystifying Blind Solving"
-label_settings = ExtResource("3_bodal")
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "x2 speed "
 
-[node name="Spacer" type="Control" parent="CanvasLayer/VB" unique_id=310437222]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-
-[node name="StartButton" type="Button" parent="CanvasLayer/VB" unique_id=688141163]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "-->start here<--"
-
-[node name="Spacer2" type="Control" parent="CanvasLayer/VB" unique_id=1922234481]
-custom_minimum_size = Vector2(0, 24)
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer/VB/HBoxContainer" unique_id=1774524847]
+custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
-[node name="CreditsButton" type="Button" parent="CanvasLayer/VB" unique_id=1615284051]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VB/HBoxContainer" unique_id=761000474]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="StartTitle2" type="Label" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer" unique_id=1071454070]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "We'll Teach You!!"
+label_settings = SubResource("LabelSettings_0auqf")
+
+[node name="StartButton" type="Button" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer" unique_id=688141163]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Start!"
+
+[node name="CreditsButton" type="Button" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer" unique_id=1615284051]
+layout_mode = 2
+size_flags_horizontal = 0
 text = "credits"
 
-[connection signal="pressed" from="CanvasLayer/VB/StartButton" to="." method="_button_pressed" flags=18]
-[connection signal="pressed" from="CanvasLayer/VB/CreditsButton" to="." method="_button_pressed" flags=18]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer/StartButton" to="." method="_button_pressed" flags=18]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer/CreditsButton" to="." method="_button_pressed" flags=18]

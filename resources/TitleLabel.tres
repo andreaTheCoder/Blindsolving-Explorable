@@ -1,5 +1,4 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://c834cw4jmnw22"]
 
 [resource]
-font_size = 64
-outline_size = 12
+font_size = 54
