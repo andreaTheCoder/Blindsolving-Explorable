@@ -8,14 +8,11 @@ var current_step : int = 0
 
 var tutorial_data : Array = [
 	{
-		"text":"We're going to show you how it works with a card game, and then explain how it applies to a cube!",
+		"text":"We're going to show you how it works with a card game then explain how it applies to a cube!",
 	},
 	{
-		"text":"too bad you are BROKE!!!",
-	},
-	{
-		"text":"are we broke or is the broke broking us",
-	},
+		"text":"Try to put these cards in number order with swaps. You are limited to swapping cards with the A position.",
+	}
 ]
 func _ready() -> void:
 	loadIndexItems(0, false)
