@@ -13,7 +13,7 @@ bloop = NodePath("bloop")
 text_to_display = "hello!  my name is andrea"
 
 [node name="Timer" type="Timer" parent="." unique_id=133266952]
-wait_time = 0.05
+wait_time = 0.030000000000000002
 
 [node name="bloop" type="AudioStreamPlayer" parent="." unique_id=1067391592]
 stream = ExtResource("2_wcneg")

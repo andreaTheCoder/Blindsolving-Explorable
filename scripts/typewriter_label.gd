@@ -12,9 +12,10 @@ var _is_animating : bool = false
 func _ready() -> void:
 	pass
 
-func change_text(text : String)->void:
-	text_to_display = text
+func change_text(new_text : String)->void:
+	text_to_display = new_text
 	_is_animating = false
+	_character_pos = 0
 	start_animation()
 	
 func start_animation() -> void:
@@ -36,6 +37,6 @@ func _on_timer_timeout() -> void:
 	if _character_pos == text_to_display.length():
 		_is_animating = false
 		timer.stop()
+		print("done") 
 		return
-	bloop.play()
 	timer.start()
