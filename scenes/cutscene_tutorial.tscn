@@ -2,13 +2,21 @@
 
 [ext_resource type="Script" uid="uid://dl6fsltd4e43y" path="res://scripts/ui/tutorial.gd" id="1_a6fc2"]
 [ext_resource type="PackedScene" uid="uid://b3olxwkutk1i3" path="res://scenes/typewriter_label.tscn" id="2_a6fc2"]
+[ext_resource type="PackedScene" uid="uid://cks3rmodi5gl2" path="res://scenes/card_game.tscn" id="3_4lcpb"]
 
-[node name="Tutorial" type="Node2D" unique_id=965549165 node_paths=PackedStringArray("yap_label", "next_button")]
+[node name="Tutorial" type="Node2D" unique_id=965549165 node_paths=PackedStringArray("yap_label", "next_button", "card_game")]
 script = ExtResource("1_a6fc2")
 yap_label = NodePath("CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/TypewriterLabel")
 next_button = NodePath("CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/NextButton")
+card_game = NodePath("CanvasLayer/Card Game")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1232120192]
+
+[node name="Card Game" parent="CanvasLayer" unique_id=296895715 instance=ExtResource("3_4lcpb")]
+visible = false
+anchors_preset = 0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="Control" type="MarginContainer" parent="CanvasLayer" unique_id=923575187]
 anchors_preset = 15
@@ -41,6 +49,7 @@ theme_override_constants/margin_bottom = 10
 custom_maximum_size = Vector2(975, -1)
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+visible_characters_behavior = 1
 
 [node name="NextButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer" unique_id=421598177]
 layout_mode = 2

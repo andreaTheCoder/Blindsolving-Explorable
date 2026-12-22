@@ -5,7 +5,7 @@ extends GridContainer
 @export var move_count_label: Label
 @export var swap_button: Button
 @export var settings: CanvasLayer
-@export var preset_card_array : Array = []
+@export var preset_card_array : Array
 
 const CARD = preload("res://scenes/card.tscn")
 
