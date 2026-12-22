@@ -26,6 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 columns = 5
 script = ExtResource("1_mejnq")
+cycle_type = 1
 move_count_label = NodePath("../Move Count Label")
 swap_button = NodePath("../HBoxContainer/Swap!")
 settings = NodePath("../Settings")
@@ -50,10 +51,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -195.5
-offset_top = 142.0
-offset_right = 195.5
-offset_bottom = 207.0
+offset_left = -264.5
+offset_top = 108.0
+offset_right = 264.5
+offset_bottom = 173.0
 grow_horizontal = 2
 alignment = 1
 
@@ -69,6 +70,10 @@ text = "reset (r)"
 layout_mode = 2
 disabled = true
 text = "swap (s)"
+
+[node name="Hide Button" type="Button" parent="HBoxContainer" unique_id=1280363186]
+layout_mode = 2
+text = "blind (b)"
 
 [node name="Settings" parent="." unique_id=271222457 instance=ExtResource("2_mejnq")]
 layer = 2
@@ -86,4 +91,5 @@ text = "Settings
 [connection signal="pressed" from="HBoxContainer/Shuffle Button" to="Card + Label Container" method="_on_button_pressed" binds= ["Shuffle"]]
 [connection signal="pressed" from="HBoxContainer/Reset Button" to="Card + Label Container" method="_on_button_pressed" binds= ["Reset"]]
 [connection signal="pressed" from="HBoxContainer/Swap!" to="Card + Label Container" method="_on_button_pressed" binds= ["Swap"]]
+[connection signal="pressed" from="HBoxContainer/Hide Button" to="Card + Label Container" method="_on_button_pressed" binds= ["Hide"]]
 [connection signal="pressed" from="Settings Button" to="Card + Label Container" method="_on_settings_button_pressed"]
