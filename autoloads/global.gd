@@ -8,4 +8,4 @@ const TUTORIAL = preload("res://scenes/cutscene_tutorial.tscn")
 
 
 var debug_mode : bool = true
-var card : Array
+var card_swap_type : int
