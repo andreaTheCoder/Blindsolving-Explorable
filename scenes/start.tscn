@@ -12,11 +12,12 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0bu2l"]
 shader = ExtResource("4_8itgj")
 
-[node name="start" type="Node2D" unique_id=1507737572 node_paths=PackedStringArray("start_button", "credits_button", "credits")]
+[node name="start" type="Node2D" unique_id=1507737572 node_paths=PackedStringArray("start_button", "credits_button", "credits", "settings")]
 script = ExtResource("1_jaeev")
 start_button = NodePath("CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer/StartButton")
 credits_button = NodePath("CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer/CreditsButton")
 credits = NodePath("Credits")
+settings = NodePath("Settings")
 
 [node name="Credits" parent="." unique_id=763178605 instance=ExtResource("3_kdmts")]
 layer = 3
@@ -125,5 +126,12 @@ layout_mode = 2
 size_flags_horizontal = 0
 text = "credits"
 
+[node name="Settings Button" type="Button" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer" unique_id=1907026469]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Settings
+"
+
 [connection signal="pressed" from="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer/StartButton" to="." method="_button_pressed" flags=18]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer/CreditsButton" to="." method="_button_pressed" flags=18]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer/Settings Button" to="." method="_on_settings_button_pressed"]

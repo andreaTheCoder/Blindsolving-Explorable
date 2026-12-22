@@ -6,6 +6,7 @@ extends Node2D
 @export var credits_button: Button
 #@onready var settings_menu: CanvasLayer = $Settings
 @export var credits: CanvasLayer
+@export var settings: CanvasLayer
 
 func _button_pressed(source: BaseButton) -> void:
 	match source:
@@ -16,3 +17,7 @@ func _button_pressed(source: BaseButton) -> void:
 		credits_button:
 			credits.show()
 			
+
+
+func _on_settings_button_pressed() -> void:
+	settings.visible = not settings.visible

@@ -76,10 +76,10 @@ visible = false
 
 [node name="Settings Button" type="Button" parent="." unique_id=67463505]
 layout_mode = 0
-offset_left = 960.0
-offset_top = 543.0
-offset_right = 1030.0
-offset_bottom = 574.0
+offset_left = 987.0
+offset_top = 554.0
+offset_right = 1057.0
+offset_bottom = 585.0
 text = "Settings
 "
 
