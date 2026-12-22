@@ -157,9 +157,8 @@ func finish_check(is_text : bool) -> bool:
 			return false
 	if is_text:
 		move_count_label.text = "You solve it in " + str(number_of_moves) + " moves!"
-		#if is_do_max_cycle and number_of_moves > number_of_cards - 1:
-		#	move_count_label.text += "\n You could have solved it in " + str(number_of_cards - 1) + " moves"
 		is_solved = true
+		EventBus.Card_Finished.emit()
 	return true
 
 

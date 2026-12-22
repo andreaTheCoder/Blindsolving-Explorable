@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://b3olxwkutk1i3" path="res://scenes/typewriter_label.tscn" id="2_a6fc2"]
 [ext_resource type="PackedScene" uid="uid://cks3rmodi5gl2" path="res://scenes/card_game.tscn" id="3_4lcpb"]
 
-[node name="Tutorial" type="Node2D" unique_id=965549165 node_paths=PackedStringArray("yap_label", "next_button", "card_game")]
+[node name="Tutorial" type="Node2D" unique_id=965549165 node_paths=PackedStringArray("yap_label", "next_button", "card_game", "texture_rect_1", "texture_rect_2")]
 script = ExtResource("1_a6fc2")
 yap_label = NodePath("CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/TypewriterLabel")
 next_button = NodePath("CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/NextButton")
 card_game = NodePath("CanvasLayer/Card Game")
+texture_rect_1 = NodePath("CanvasLayer/Control/Image HBox/TextureRect1")
+texture_rect_2 = NodePath("CanvasLayer/Control/Image HBox/TextureRect2")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1232120192]
 
@@ -57,5 +59,21 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "next
 "
+
+[node name="Image HBox" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=1313042264]
+custom_maximum_size = Vector2(-1, 400)
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="TextureRect1" type="TextureRect" parent="CanvasLayer/Control/Image HBox" unique_id=149286887]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Control/Image HBox" unique_id=61168753]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 3
 
 [connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/NextButton" to="." method="goToNextSlide"]
