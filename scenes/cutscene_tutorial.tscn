@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bbjovh6gli8wl"]
 
 [ext_resource type="Script" uid="uid://dl6fsltd4e43y" path="res://scripts/ui/tutorial.gd" id="1_a6fc2"]
+[ext_resource type="PackedScene" uid="uid://b3olxwkutk1i3" path="res://scenes/typewriter_label.tscn" id="2_a6fc2"]
 
 [node name="Tutorial" type="Node2D" unique_id=965549165 node_paths=PackedStringArray("yap_label", "next_button")]
 script = ExtResource("1_a6fc2")
-yap_label = NodePath("CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/YapLabel")
+yap_label = NodePath("CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/TypewriterLabel")
 next_button = NodePath("CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/NextButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1232120192]
@@ -29,19 +30,17 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/PanelContainer" unique_id=1714593891]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 10
 
-[node name="YapLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer" unique_id=1213479873]
+[node name="TypewriterLabel" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer" unique_id=1122571681 instance=ExtResource("2_a6fc2")]
+custom_maximum_size = Vector2(975, -1)
 layout_mode = 2
-size_flags_horizontal = 2
-size_flags_vertical = 2
-text = "dashkfkjdhs
-
-"
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 
 [node name="NextButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer" unique_id=421598177]
 layout_mode = 2

@@ -4,15 +4,20 @@ class_name TypewriterLabel
 
 @export var bloop: AudioStreamPlayer
 @export var text_to_display : String
-@export var timer: Timer
-@export_range(.01, .5, .01) var _wait_time : float = .05
+@onready var timer: Timer = $Timer
+@export_range(.01, .5, .01) var _wait_time : float = .03
 var _character_pos : int = 0
 var _is_animating : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	timer.wait_time = _wait_time
-	start_animation()
+	pass
 
+func change_text(new_text : String)->void:
+	text_to_display = new_text
+	_is_animating = false
+	_character_pos = 0
+	start_animation()
+	
 func start_animation() -> void:
 	_is_animating = true
 	timer.start()
@@ -32,6 +37,6 @@ func _on_timer_timeout() -> void:
 	if _character_pos == text_to_display.length():
 		_is_animating = false
 		timer.stop()
+		print("done") 
 		return
-	bloop.play()
 	timer.start()

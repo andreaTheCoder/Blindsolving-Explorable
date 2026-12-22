@@ -1,21 +1,18 @@
 
 extends Node2D
 
-@export var yap_label: Label
+@export var yap_label: TypewriterLabel
 @export var next_button: Button
 
 var current_step : int = 0
 
 var tutorial_data : Array = [
 	{
-		"text":"you are an avid nature photographer\n Line break!!!! \n Linebreakk!!",
+		"text":"We're going to show you how it works with a card game then explain how it applies to a cube!",
 	},
 	{
-		"text":"too bad you are BROKE!!!",
-	},
-	{
-		"text":"are we broke or is the broke broking us",
-	},
+		"text":"Try to put these cards in number order with swaps. You are limited to swapping cards with the A position.",
+	}
 ]
 func _ready() -> void:
 	loadIndexItems(0, false)
@@ -35,8 +32,8 @@ func loadIndexItems(index: int, is_fading: bool) -> void:
 	if is_fading:
 		await Fade.fade(1, 0.2).finished
 		#tutorial_sprite.texture = load(tutorial_data[index]["image_path"])
-		yap_label.text = tutorial_data[index]["text"]
+		yap_label.change_text(tutorial_data[index]["text"])
 		await Fade.fade(0, 0.2).finished
 	else:
 		# just load it without tweeners
-		yap_label.text = tutorial_data[index]["text"]
+		yap_label.change_text(tutorial_data[index]["text"])
