@@ -4,7 +4,6 @@ extends GridContainer
 @export_enum("none", "max cycle", "cycle break", "no cycle break",) var cycle_type : int
 @export var move_count_label: Label
 @export var swap_button: Button
-@export var settings: CanvasLayer
 @export var preset_card_array : Array = []
 
 const CARD = preload("res://scenes/card.tscn")
@@ -37,34 +36,40 @@ func spawn_the_everything(spawn_items : bool) -> void:
 	default_card_number_array = []
 	selected_card_position = number_of_cards
 	if preset_card_array.size() == number_of_cards:
-		print("yay")
-		for i in number_of_cards:
-			default_card_number_array.append(preset_card_array[i])
-			card_number_array.append(preset_card_array[i])
+		for_i_in_number_of_cards_append(default_card_number_array, preset_card_array)
+		for_i_in_number_of_cards_append(card_number_array, preset_card_array)
 	else:
 		while true:
 			number_of_moves = 0
 			card_number_array = []
 			default_card_number_array = []
 			var random_card_num : Array
-			for i in number_of_cards:
-				random_card_num.append(i)
+			random_card_num = for_i_in_number_of_cards_append(random_card_num)
 			for i in number_of_cards:
 				var random_number : int = randi_range(0, random_card_num.size()-1)
 				default_card_number_array.append(random_card_num[random_number])
 				random_card_num.pop_at(random_number)
-			for i in number_of_cards:
-				card_number_array.append(default_card_number_array[i])
+			for_i_in_number_of_cards_append(card_number_array, default_card_number_array)
 			if check_cycle_type() == cycle_type or cycle_type == 0:
 				break
 		card_number_array = []
 	number_of_moves = 0
-	for i in number_of_cards:
-		card_number_array.append(default_card_number_array[i])
+	for_i_in_number_of_cards_append(card_number_array, default_card_number_array)
 	if spawn_items:
 		spawn_cards()
 		spawn_labels()
 	set_card_numbers()
+
+
+func for_i_in_number_of_cards_append(array_to_append : Array, item_to_append_from : Array = []) -> Array:
+	if item_to_append_from == []:
+		for i in number_of_cards:
+			array_to_append.append(i)
+	else:
+		for i in number_of_cards:
+			array_to_append.append(item_to_append_from[i])
+	return array_to_append
+
 
 func check_cycle_type() -> int:
 	if card_number_array[0] == 0:
@@ -176,16 +181,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("blind"):
 		blind()
 func _on_button_pressed(button_str : String) -> void:
-	if button_str == "Shuffle":
-		shuffle()
-	elif button_str == "Reset":
-		reset()
-	elif button_str == "Swap":
-		swap()
-	elif button_str == "Hide":
-		blind()
-func _on_settings_button_pressed() -> void:
-	if settings.visible:
-		settings.hide()
-	else:
-		settings.show()
+	match button_str:
+		"Shuffle":
+			shuffle()
+		"Reset":
+			reset()
+		"Swap":
+			swap()
+		"Hide":
+			blind()

@@ -12,11 +12,9 @@ func _button_pressed(source: BaseButton) -> void:
 	match source:
 		start_button:
 			SceneManager.change_scene_to(Global.TUTORIAL)
-		#settings_button:
-		#	settings_menu.show()
 		credits_button:
 			credits.show()
-			
+
 
 
 func _on_settings_button_pressed() -> void:
