@@ -14,7 +14,6 @@ card_game = NodePath("CanvasLayer/Card Game")
 
 [node name="Card Game" parent="CanvasLayer" unique_id=296895715 instance=ExtResource("3_4lcpb")]
 visible = false
-anchors_preset = 0
 grow_horizontal = 1
 grow_vertical = 1
 
@@ -24,6 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 25
 theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 25

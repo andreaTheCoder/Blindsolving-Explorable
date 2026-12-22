@@ -5,7 +5,7 @@ extends GridContainer
 @export var move_count_label: Label
 @export var swap_button: Button
 @export var settings: CanvasLayer
-@export var preset_card_array : Array
+@export var preset_card_array : Array = []
 
 const CARD = preload("res://scenes/card.tscn")
 
@@ -16,6 +16,9 @@ var selected_card_position : int
 var number_of_moves : int
 var is_solved : bool
 var is_blind : bool
+var default_color : Color = Color.BLACK
+var selection_color : Color = Color.DARK_GREEN
+
 
 func _ready() -> void:
 	EventBus.Card_Switch.connect(change_card_selection)
@@ -30,8 +33,11 @@ func spawn_the_everything(spawn_items : bool) -> void:
 	is_solved = false
 	move_count_label.text = ""
 	swap_button.disabled = true
+	card_number_array = []
+	default_card_number_array = []
 	selected_card_position = number_of_cards
 	if preset_card_array.size() == number_of_cards:
+		print("yay")
 		for i in number_of_cards:
 			default_card_number_array.append(preset_card_array[i])
 			card_number_array.append(preset_card_array[i])
@@ -51,8 +57,8 @@ func spawn_the_everything(spawn_items : bool) -> void:
 				card_number_array.append(default_card_number_array[i])
 			if check_cycle_type() == cycle_type or cycle_type == 0:
 				break
+		card_number_array = []
 	number_of_moves = 0
-	card_number_array = []
 	for i in number_of_cards:
 		card_number_array.append(default_card_number_array[i])
 	if spawn_items:
@@ -117,8 +123,8 @@ func change_card_selection(card_position : int) -> void:
 					select(card_position)
 func select(card_position : int) -> void:
 	if not selected_card_position == number_of_cards:
-		card_array[selected_card_position].color_rect.color = Color.WHITE
-	card_array[card_position].color_rect.color = Color.CHARTREUSE
+		card_array[selected_card_position].color_rect.color = default_color
+	card_array[card_position].color_rect.color = selection_color
 	selected_card_position = card_position
 	swap_button.disabled = false
 func swap() -> void:
@@ -126,7 +132,7 @@ func swap() -> void:
 	card_number_array[0] = card_number_array[selected_card_position]
 	card_number_array[selected_card_position] = card_zero
 	set_card_numbers()
-	card_array[selected_card_position].color_rect.color = Color.WHITE
+	card_array[selected_card_position].color_rect.color = default_color
 	selected_card_position = number_of_cards
 	number_of_moves += 1
 	finish_check(true)
@@ -140,7 +146,7 @@ func reset() -> void:
 	set_card_numbers()
 func shuffle() -> void:
 	if not selected_card_position == number_of_cards:
-		card_array[selected_card_position].color_rect.color = Color.WHITE
+		card_array[selected_card_position].color_rect.color = default_color
 	spawn_the_everything(false)
 func blind() -> void:
 	is_blind = not is_blind

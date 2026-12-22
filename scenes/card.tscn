@@ -30,6 +30,7 @@ offset_bottom = 90.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_6u4wf")
+color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="." unique_id=802459234]
 custom_minimum_size = Vector2(136, 181)
