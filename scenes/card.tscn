@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://340d7100mpt2" path="res://scripts/card.gd" id="1_d81rb"]
 [ext_resource type="Theme" uid="uid://dn4leoiqtpx61" path="res://resources/default.tres" id="2_6u4wf"]
-
-[sub_resource type="Theme" id="Theme_mejnq"]
-Label/font_sizes/font_size = 50
+[ext_resource type="Theme" uid="uid://cj6vqih5b3lr4" path="res://resources/card_theme.tres" id="3_ktuci"]
 
 [node name="card" type="Control" unique_id=1314365871 node_paths=PackedStringArray("label", "color_rect")]
 custom_minimum_size = Vector2(136, 181)
@@ -48,7 +46,7 @@ offset_right = 68.0
 offset_bottom = 90.5
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_mejnq")
+theme = ExtResource("3_ktuci")
 text = "I label. Therefor I am"
 horizontal_alignment = 1
 vertical_alignment = 1
