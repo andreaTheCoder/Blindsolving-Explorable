@@ -26,9 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 columns = 5
 script = ExtResource("1_mejnq")
-number_of_cards = 7
 move_count_label = NodePath("../Move Count Label")
-cycle_type = 3
 swap_button = NodePath("../HBoxContainer/Swap!")
 settings = NodePath("../Settings")
 
@@ -78,10 +76,10 @@ visible = false
 
 [node name="Settings Button" type="Button" parent="." unique_id=67463505]
 layout_mode = 0
-offset_left = 1019.0
-offset_top = 572.0
-offset_right = 1089.0
-offset_bottom = 603.0
+offset_left = 960.0
+offset_top = 543.0
+offset_right = 1030.0
+offset_bottom = 574.0
 text = "Settings
 "
 
