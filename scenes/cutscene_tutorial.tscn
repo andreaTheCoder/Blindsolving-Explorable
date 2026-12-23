@@ -19,7 +19,7 @@ texture_rect_2 = NodePath("CanvasLayer/Control/Image HBox/TextureRect2")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1232120192]
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1300112972 node_paths=PackedStringArray("timer")]
-modulate = Color(1, 1, 1, 0.16862746)
+modulate = Color(0.9620102, 0.7065824, 0.48080724, 0.28627452)
 offset_left = -198.0
 offset_top = -51.0
 offset_right = 1280.0
