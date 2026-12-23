@@ -9,7 +9,7 @@ class_name Card
 func _ready() -> void:
 	if self_position == 0:
 		var style := panel.get_theme_stylebox("panel").duplicate()
-		style.bg_color = Color.CORNFLOWER_BLUE
+		style.bg_color = colors.FIRST_CARD
 		panel.add_theme_stylebox_override("panel", style)
 
 
