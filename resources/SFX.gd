@@ -4,7 +4,9 @@ class_name SFX
 
 ## Stores the different types of sounds effects available to be played to distinguish them from another. Each new SoundEffect resource created should add to this enum, to allow them to be easily instantiated via [method AudioManager.create_2d_audio_at_location()] and [method AudioManager.create_audio()].
 enum SOUND_EFFECT_TYPES {
-	BUTTON_DOWN
+	BUTTON_DOWN,
+	SELECT_CARD,
+	SWAP_CARD
 }
 
 @export var type: SOUND_EFFECT_TYPES ## The unique sound effect in the [enum SOUND_EFFECT_TYPE] to associate with this effect. Each SoundEffect resource should have it's own unique [enum SOUND_EFFECT_TYPE] setting.

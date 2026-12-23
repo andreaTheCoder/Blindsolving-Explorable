@@ -19,7 +19,7 @@ var tutorial_data : Array = [
 		"img2" : GODOT_EMOJI_14,
 	},
 	{
-		"text" : "Try to put these cards in number order with swaps. You are limited to swapping cards with the A position.",
+		"text" : "Try to put these cards in number order with swaps. You are limited to swapping cards with the A position. (eg. You cannot swap cards at B and D, but you can swap A and D or A and B)",
 		"cards" : [4, 1, 0, 2, 3],
 	}
 ]
