@@ -150,12 +150,15 @@ func change_card_selection(card_position : int) -> void:
 				else:
 					select(card_position)
 func select(card_position : int) -> void:
+	AudioPlayer.play_sfx(SFX.SOUND_EFFECT_TYPES.SELECT_CARD)
+
 	if not selected_card_position == number_of_cards:
 		card_array[selected_card_position].color_rect.color = default_color
 	card_array[card_position].color_rect.color = selection_color
 	selected_card_position = card_position
 	swap_button.disabled = false
 func swap() -> void:
+	AudioPlayer.play_sfx(SFX.SOUND_EFFECT_TYPES.SWAP_CARD)
 	var card_zero : int = card_number_array[0]
 	card_number_array[0] = card_number_array[selected_card_position]
 	card_number_array[selected_card_position] = card_zero

@@ -13,7 +13,7 @@ offset_bottom = 181.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_d81rb")
-label = NodePath("Label")
+label = NodePath("ColorRect/Label")
 color_rect = NodePath("ColorRect")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1975368876]
@@ -30,9 +30,9 @@ offset_bottom = 90.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_6u4wf")
-color = Color(0, 0, 0, 1)
+color = Color(0.30588236, 0.8039216, 0.76862746, 1)
 
-[node name="Label" type="Label" parent="." unique_id=802459234]
+[node name="Label" type="Label" parent="ColorRect" unique_id=802459234]
 custom_minimum_size = Vector2(136, 181)
 custom_maximum_size = Vector2(136, 181)
 layout_mode = 1

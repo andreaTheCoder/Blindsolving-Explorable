@@ -12,7 +12,6 @@ var CARD_PANEL : Node
 
 var current_step : int = 0
 
-
 var tutorial_data : Array = [
 	{
 		"text" : "We're going to show you how it works with a card game then explain how it applies to a cube!",
@@ -20,11 +19,19 @@ var tutorial_data : Array = [
 		"img2" : GODOT_EMOJI_14,
 	},
 	{
-		"text" : "Try to put these cards in number order with swaps. You are limited to swapping cards with the A position.",
+		"text" : "Try to put these cards in number order with swaps. You are limited to swapping cards with the A position. (eg. You cannot swap cards at B and D, but you can swap A and D or A and B)",
 		"cards" : [4, 1, 0, 2, 3],
 		"hide" : ["blind", "shuffle", "letters"],
+	},
+	{
+		"text" : "Now try doing it in the most efficient way possible. (Hint: it takes 3 moves for this one.)",
+		"cards" : [4, 1, 0, 2, 3],
+	},
+	{
+		"text" : "Did you notice a pattern? The most efficient method is swapping with the spot that the number in the buffer is (someone rw this better pls..).",
+		"cards" : [1,4, 3, 0, 2]
 	}
-]
+	]
 
 
 func _ready() -> void:
