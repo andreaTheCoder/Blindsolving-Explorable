@@ -12,7 +12,7 @@ func change_text(new_text : String)->void:
 	timer.start()
 	
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("click"):
+	if Input.is_action_just_pressed("click") or Input.is_action_just_pressed("spacebar"):
 		visible_characters = text.length()
 		timer.stop()
 
