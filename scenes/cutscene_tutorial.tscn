@@ -19,7 +19,7 @@ texture_rect_2 = NodePath("CanvasLayer/Control/Image HBox/TextureRect2")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1232120192]
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1300112972 node_paths=PackedStringArray("timer")]
-modulate = Color(0.9620102, 0.7065824, 0.48080724, 0.28627452)
+modulate = Color(0.9898568, 0.89855295, 0.82593983, 0.19215687)
 offset_left = -198.0
 offset_top = -51.0
 offset_right = 1280.0
@@ -60,15 +60,14 @@ size_flags_horizontal = 3
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/PanelContainer" unique_id=1714593891]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
 [node name="TypewriterLabel" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer" unique_id=1122571681 instance=ExtResource("2_a6fc2")]
 custom_maximum_size = Vector2(975, -1)
 layout_mode = 2
-theme_override_colors/default_color = Color(0, 0, 0, 1)
 visible_characters_behavior = 1
 
 [node name="NextButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer" unique_id=421598177]

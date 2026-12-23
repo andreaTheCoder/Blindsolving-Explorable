@@ -30,7 +30,7 @@ visible = false
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1354601927]
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=82396068]
-modulate = Color(0.91690785, 0.91690785, 0.91690785, 1)
+modulate = Color(0.9340804, 0.9340805, 0.93408036, 1)
 texture_repeat = 2
 material = SubResource("ShaderMaterial_0bu2l")
 anchors_preset = 15
