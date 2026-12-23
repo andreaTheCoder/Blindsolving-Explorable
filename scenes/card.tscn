@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://dn4leoiqtpx61" path="res://resources/default.tres" id="2_6u4wf"]
 [ext_resource type="Theme" uid="uid://cj6vqih5b3lr4" path="res://resources/card_theme.tres" id="3_ktuci"]
 
-[node name="card" type="Control" unique_id=1314365871 node_paths=PackedStringArray("label", "color_rect")]
+[node name="card" type="Control" unique_id=1314365871 node_paths=PackedStringArray("label")]
 custom_minimum_size = Vector2(136, 181)
 layout_mode = 3
 anchors_preset = 0
@@ -14,9 +14,8 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_d81rb")
 label = NodePath("ColorRect/Label")
-color_rect = NodePath("ColorRect")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1975368876]
+[node name="ColorRect" type="PanelContainer" parent="." unique_id=848118035]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -30,23 +29,11 @@ offset_bottom = 90.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_6u4wf")
-color = Color(0.30588236, 0.8039216, 0.76862746, 1)
 
 [node name="Label" type="Label" parent="ColorRect" unique_id=802459234]
 custom_minimum_size = Vector2(136, 181)
 custom_maximum_size = Vector2(136, 181)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -68.0
-offset_top = -90.5
-offset_right = 68.0
-offset_bottom = 90.5
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 theme = ExtResource("3_ktuci")
 text = "I label. Therefor I am"
 horizontal_alignment = 1

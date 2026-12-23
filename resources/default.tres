@@ -4,20 +4,7 @@
 [ext_resource type="FontFile" uid="uid://jh5owx4qbros" path="res://resources/DarumadropOne-Regular.ttf" id="1_vajuw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i71n2"]
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2278938, 0.65974617, 0.6298978, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.101960786, 0.3254902, 0.36078432, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+bg_color = Color(0.24477634, 0.24477643, 0.24477628, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m404j"]
 
@@ -36,12 +23,6 @@ corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i71n2"]
-bg_color = Color(0.24477634, 0.24477643, 0.24477628, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vajuw"]
-bg_color = Color(0.36659494, 0.36659452, 0.36659458, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4lcpb"]
 content_margin_left = 16.0
