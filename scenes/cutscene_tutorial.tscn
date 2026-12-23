@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbjovh6gli8wl"]
 
 [ext_resource type="Script" uid="uid://dl6fsltd4e43y" path="res://scripts/ui/tutorial.gd" id="1_a6fc2"]
-[ext_resource type="Script" uid="uid://bfy0lyrqxy84g" path="res://scenes/cute_paper.gd" id="2_4lcpb"]
+[ext_resource type="Script" uid="uid://bfy0lyrqxy84g" path="res://scripts/cute_paper.gd" id="2_4lcpb"]
 [ext_resource type="PackedScene" uid="uid://b3olxwkutk1i3" path="res://scenes/typewriter_label.tscn" id="2_a6fc2"]
 [ext_resource type="PackedScene" uid="uid://cks3rmodi5gl2" path="res://scenes/card_game.tscn" id="3_4lcpb"]
 [ext_resource type="Texture2D" uid="uid://by5oenm542u56" path="res://art/paper1.png" id="3_m36dy"]
@@ -61,10 +61,10 @@ size_flags_horizontal = 3
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/PanelContainer" unique_id=1714593891]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
 [node name="TypewriterLabel" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer" unique_id=1122571681 instance=ExtResource("2_a6fc2")]
 custom_maximum_size = Vector2(975, -1)
