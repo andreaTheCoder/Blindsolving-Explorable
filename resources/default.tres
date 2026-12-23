@@ -3,17 +3,44 @@
 [ext_resource type="FontFile" uid="uid://bya25yvbeg1c8" path="res://resources/PlaypenSansThai-VariableFont_wght.ttf" id="1_i71n2"]
 [ext_resource type="FontFile" uid="uid://jh5owx4qbros" path="res://resources/DarumadropOne-Regular.ttf" id="1_vajuw"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i71n2"]
-bg_color = Color(0.24477634, 0.24477643, 0.24477628, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vajuw"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.3763, 0.53, 0.51975334, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.101960786, 0.3254902, 0.36078432, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m404j"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nu34g"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bl14"]
 content_margin_left = 16.0
 content_margin_top = 8.0
 content_margin_right = 16.0
 content_margin_bottom = 8.0
 bg_color = Color(0.30588236, 0.8039216, 0.76862746, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.101960786, 0.3254902, 0.36078432, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hrfyl"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.37058952, 0.87335855, 0.836309, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -40,12 +67,12 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8neqf"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eqc3b"]
 content_margin_left = 16.0
 content_margin_top = 8.0
 content_margin_right = 16.0
 content_margin_bottom = 8.0
-bg_color = Color(0.30588236, 0.8039216, 0.76862746, 1)
+bg_color = Color(0.2146, 0.58, 0.55564004, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -1422,11 +1449,11 @@ cache/0/50/0/glyphs/91/texture_idx = 0
 default_font_size = 32
 Button/colors/font_color = Color(0.96862745, 1, 0.96862745, 1)
 Button/fonts/font = ExtResource("1_vajuw")
-Button/styles/disabled = SubResource("StyleBoxFlat_i71n2")
-Button/styles/focus = SubResource("StyleBoxTexture_m404j")
-Button/styles/hover = SubResource("StyleBoxFlat_nu34g")
+Button/styles/disabled = SubResource("StyleBoxFlat_vajuw")
+Button/styles/focus = SubResource("StyleBoxFlat_7bl14")
+Button/styles/hover = SubResource("StyleBoxFlat_hrfyl")
 Button/styles/normal = SubResource("StyleBoxFlat_4lcpb")
-Button/styles/pressed = SubResource("StyleBoxFlat_8neqf")
+Button/styles/pressed = SubResource("StyleBoxFlat_eqc3b")
 Label/colors/font_color = Color(0, 0, 0, 1)
 Label/font_sizes/font_size = 32
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_w8kfh")

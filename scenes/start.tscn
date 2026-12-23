@@ -21,7 +21,6 @@ settings = NodePath("Settings")
 
 [node name="Credits" parent="." unique_id=763178605 instance=ExtResource("3_kdmts")]
 layer = 3
-visible = false
 
 [node name="Settings" parent="." unique_id=271222457 instance=ExtResource("2_u80x2")]
 layer = 2
