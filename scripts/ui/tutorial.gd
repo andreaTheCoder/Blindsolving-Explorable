@@ -12,6 +12,7 @@ var CARD_PANEL : Node
 
 var current_step : int = 0
 
+
 var tutorial_data : Array = [
 	{
 		"text" : "We're going to show you how it works with a card game then explain how it applies to a cube!",
@@ -23,6 +24,8 @@ var tutorial_data : Array = [
 		"cards" : [4, 1, 0, 2, 3],
 	}
 ]
+
+
 func _ready() -> void:
 	CARD_PANEL = card_game.get_child(0)
 	loadIndexItems(0, false)
@@ -42,16 +45,15 @@ func spawn_things(index : int) -> void:
 	card_game.visible = tutorial_data[index].has("cards")
 	texture_rect_1.visible = tutorial_data[index].has("img1")
 	texture_rect_2.visible = tutorial_data[index].has("img2")
-	match tutorial_data[index]:
-		{"cards": _, ..}:
-			CARD_PANEL.preset_card_array = []
-			CARD_PANEL.preset_card_array = tutorial_data[index]["cards"]
-			CARD_PANEL.spawn_the_everything(false)
-			next_button.disabled = true
-		{"img1": _, ..}:
-			texture_rect_1.texture = tutorial_data[index]["img1"]
-		{"img2": _, ..}:
-			texture_rect_2.texture = tutorial_data[index]["img2"]
+	if tutorial_data[index].has("cards"):
+		CARD_PANEL.preset_card_array = []
+		CARD_PANEL.preset_card_array = tutorial_data[index]["cards"]
+		CARD_PANEL.spawn_the_everything(false)
+		next_button.disabled = true
+	if tutorial_data[index].has("img1"):
+		texture_rect_1.texture = tutorial_data[index]["img1"]
+	if tutorial_data[index].has("img2"):
+		texture_rect_2.texture = tutorial_data[index]["img2"]
 
 
 func loadIndexItems(index: int, is_fading: bool) -> void:
