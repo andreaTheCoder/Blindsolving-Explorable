@@ -4,16 +4,19 @@ extends GridContainer
 @export_enum("none", "max cycle", "cycle break", "no cycle break",) var cycle_type : int
 @export var move_count_label: Label
 @export var swap_button: Button
-@export var settings: CanvasLayer
-@export var card : PackedScene = preload("res://scenes/card.tscn")
+@export var preset_card_array : Array = []
 
+const CARD = preload("res://scenes/card.tscn")
 
 var card_array : Array
 var default_card_number_array : Array
 var card_number_array : Array
 var selected_card_position : int
 var number_of_moves : int
-var solved : bool
+var is_solved : bool
+var is_blind : bool
+var default_color : Color = Color.BLACK
+var selection_color : Color = Color.DARK_GREEN
 
 
 func _ready() -> void:
@@ -25,34 +28,48 @@ func _ready() -> void:
 
 
 func spawn_the_everything(spawn_items : bool) -> void:
-	solved = false
+	is_blind = false
+	is_solved = false
 	move_count_label.text = ""
 	swap_button.disabled = true
-	selected_card_position = number_of_cards
-	
-	while true:
-		number_of_moves = 0
-		card_number_array = []
-		default_card_number_array = []
-		var random_card_num : Array
-		for i in number_of_cards:
-			random_card_num.append(i)
-		for i in number_of_cards:
-			var random_number : int = randi_range(0, random_card_num.size()-1)
-			default_card_number_array.append(random_card_num[random_number])
-			random_card_num.pop_at(random_number)
-		for i in number_of_cards:
-			card_number_array.append(default_card_number_array[i])
-		if check_cycle_type() == cycle_type or cycle_type == 0:
-			break
-	number_of_moves = 0
 	card_number_array = []
-	for i in number_of_cards:
-		card_number_array.append(default_card_number_array[i])
+	default_card_number_array = []
+	selected_card_position = number_of_cards
+	if preset_card_array.size() == number_of_cards:
+		for_i_in_number_of_cards_append(default_card_number_array, preset_card_array)
+		for_i_in_number_of_cards_append(card_number_array, preset_card_array)
+	else:
+		while true:
+			number_of_moves = 0
+			card_number_array = []
+			default_card_number_array = []
+			var random_card_num : Array
+			random_card_num = for_i_in_number_of_cards_append(random_card_num)
+			for i in number_of_cards:
+				var random_number : int = randi_range(0, random_card_num.size()-1)
+				default_card_number_array.append(random_card_num[random_number])
+				random_card_num.pop_at(random_number)
+			for_i_in_number_of_cards_append(card_number_array, default_card_number_array)
+			if check_cycle_type() == cycle_type or cycle_type == 0:
+				break
+		card_number_array = []
+	number_of_moves = 0
+	for_i_in_number_of_cards_append(card_number_array, default_card_number_array)
 	if spawn_items:
 		spawn_cards()
 		spawn_labels()
 	set_card_numbers()
+
+
+func for_i_in_number_of_cards_append(array_to_append : Array, item_to_append_from : Array = []) -> Array:
+	if item_to_append_from == []:
+		for i in number_of_cards:
+			array_to_append.append(i)
+	else:
+		for i in number_of_cards:
+			array_to_append.append(item_to_append_from[i])
+	return array_to_append
+
 
 func check_cycle_type() -> int:
 	if card_number_array[0] == 0:
@@ -72,7 +89,7 @@ func check_cycle_type() -> int:
 		return check_cycle_type()
 func spawn_cards() -> void:
 	for i in number_of_cards:
-		var new_card : Node = card.instantiate()
+		var new_card : Node = CARD.instantiate()
 		new_card.name = str(i)
 		new_card.self_position = i
 		card_array.append(new_card)
@@ -81,16 +98,23 @@ func spawn_labels() -> void:
 	for i in number_of_cards:
 		var new_label : Label = Label.new()
 		new_label.text = char(65 + i)
+		if i == 0:
+			new_label.text += "\nbuffer"
 		new_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		new_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		new_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		new_label.size_flags_vertical = Control.SIZE_EXPAND
 		add_child(new_label)
 
 
 func set_card_numbers() -> void:
-	for i in number_of_cards:
-		card_array[i].label.text = str(card_number_array[i] + 1)
+	if is_blind:
+		for i in number_of_cards:
+			card_array[i].label.text = ""
+	else:
+		for i in number_of_cards:
+			card_array[i].label.text = str(card_number_array[i] + 1)
 func change_card_selection(card_position : int) -> void:
-	if not solved:
+	if not is_solved:
 		match Global.card_swap_type:
 			0:
 				select(card_position)
@@ -104,8 +128,8 @@ func change_card_selection(card_position : int) -> void:
 					select(card_position)
 func select(card_position : int) -> void:
 	if not selected_card_position == number_of_cards:
-		card_array[selected_card_position].color_rect.color = Color.WHITE
-	card_array[card_position].color_rect.color = Color.CHARTREUSE
+		card_array[selected_card_position].color_rect.color = default_color
+	card_array[card_position].color_rect.color = selection_color
 	selected_card_position = card_position
 	swap_button.disabled = false
 func swap() -> void:
@@ -113,7 +137,7 @@ func swap() -> void:
 	card_number_array[0] = card_number_array[selected_card_position]
 	card_number_array[selected_card_position] = card_zero
 	set_card_numbers()
-	card_array[selected_card_position].color_rect.color = Color.WHITE
+	card_array[selected_card_position].color_rect.color = default_color
 	selected_card_position = number_of_cards
 	number_of_moves += 1
 	finish_check(true)
@@ -122,22 +146,24 @@ func reset() -> void:
 	for i in number_of_cards:
 		card_number_array[i] = default_card_number_array[i]
 	move_count_label.text = ""
-	solved = false
+	is_solved = false
 	number_of_moves = 0
 	set_card_numbers()
 func shuffle() -> void:
 	if not selected_card_position == number_of_cards:
-		card_array[selected_card_position].color_rect.color = Color.WHITE
+		card_array[selected_card_position].color_rect.color = default_color
 	spawn_the_everything(false)
+func blind() -> void:
+	is_blind = not is_blind
+	set_card_numbers()
 func finish_check(is_text : bool) -> bool:
 	for i in number_of_cards:
 		if not card_number_array[i] == i:
 			return false
 	if is_text:
 		move_count_label.text = "You solve it in " + str(number_of_moves) + " moves!"
-		#if is_do_max_cycle and number_of_moves > number_of_cards - 1:
-		#	move_count_label.text += "\n You could have solved it in " + str(number_of_cards - 1) + " moves"
-		solved = true
+		is_solved = true
+		EventBus.Card_Finished.emit()
 	return true
 
 
@@ -152,15 +178,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		reset()
 	elif event.is_action_pressed("swap") and not swap_button.disabled:
 		swap()
+	elif event.is_action_pressed("blind"):
+		blind()
 func _on_button_pressed(button_str : String) -> void:
-	if button_str == "Shuffle":
-		shuffle()
-	elif button_str == "Reset":
-		reset()
-	elif button_str == "Swap":
-		swap()
-func _on_settings_button_pressed() -> void:
-	if settings.visible:
-		settings.hide()
-	else:
-		settings.show()
+	match button_str:
+		"Shuffle":
+			shuffle()
+		"Reset":
+			reset()
+		"Swap":
+			swap()
+		"Hide":
+			blind()

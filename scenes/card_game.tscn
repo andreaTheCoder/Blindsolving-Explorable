@@ -1,17 +1,16 @@
 [gd_scene format=3 uid="uid://cks3rmodi5gl2"]
 
 [ext_resource type="Script" uid="uid://y3a6rsthoj5t" path="res://scripts/card_container.gd" id="1_mejnq"]
-[ext_resource type="PackedScene" uid="uid://1oudns23ey8i" path="res://scenes/settings.tscn" id="2_mejnq"]
 
 [node name="Card Game" type="Control" unique_id=296895715]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Card + Label Container" type="GridContainer" parent="." unique_id=32979069 node_paths=PackedStringArray("move_count_label", "swap_button", "settings")]
+[node name="Card + Label Container" type="GridContainer" parent="." unique_id=32979069 node_paths=PackedStringArray("move_count_label", "swap_button")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -26,9 +25,9 @@ grow_horizontal = 2
 grow_vertical = 2
 columns = 5
 script = ExtResource("1_mejnq")
+cycle_type = 1
 move_count_label = NodePath("../Move Count Label")
 swap_button = NodePath("../HBoxContainer/Swap!")
-settings = NodePath("../Settings")
 
 [node name="Move Count Label" type="Label" parent="." unique_id=442745705]
 layout_mode = 1
@@ -37,9 +36,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -45.0
-offset_right = 20.0
+offset_left = -352.0
+offset_top = -231.0
+offset_right = 352.0
+offset_bottom = -183.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "If you see this, punch the air and say cowabunga :D"
@@ -50,10 +50,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -195.5
-offset_top = 142.0
-offset_right = 195.5
-offset_bottom = 207.0
+offset_left = -264.5
+offset_top = 108.0
+offset_right = 264.5
+offset_bottom = 173.0
 grow_horizontal = 2
 alignment = 1
 
@@ -70,20 +70,11 @@ layout_mode = 2
 disabled = true
 text = "swap (s)"
 
-[node name="Settings" parent="." unique_id=271222457 instance=ExtResource("2_mejnq")]
-layer = 2
-visible = false
-
-[node name="Settings Button" type="Button" parent="." unique_id=67463505]
-layout_mode = 0
-offset_left = 987.0
-offset_top = 554.0
-offset_right = 1057.0
-offset_bottom = 585.0
-text = "Settings
-"
+[node name="Hide Button" type="Button" parent="HBoxContainer" unique_id=1280363186]
+layout_mode = 2
+text = "blind (b)"
 
 [connection signal="pressed" from="HBoxContainer/Shuffle Button" to="Card + Label Container" method="_on_button_pressed" binds= ["Shuffle"]]
 [connection signal="pressed" from="HBoxContainer/Reset Button" to="Card + Label Container" method="_on_button_pressed" binds= ["Reset"]]
 [connection signal="pressed" from="HBoxContainer/Swap!" to="Card + Label Container" method="_on_button_pressed" binds= ["Swap"]]
-[connection signal="pressed" from="Settings Button" to="Card + Label Container" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Hide Button" to="Card + Label Container" method="_on_button_pressed" binds= ["Hide"]]

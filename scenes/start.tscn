@@ -5,7 +5,7 @@
 [ext_resource type="LabelSettings" uid="uid://c834cw4jmnw22" path="res://resources/TitleLabel.tres" id="3_bodal"]
 [ext_resource type="PackedScene" uid="uid://wnb01h1hf6uf" path="res://scenes/credits.tscn" id="3_kdmts"]
 [ext_resource type="Shader" uid="uid://7ypapuvy6wpd" path="res://resources/scrolling bg.gdshader" id="4_8itgj"]
-[ext_resource type="Texture2D" uid="uid://bi8j2aclt3c2h" path="res://art/cube.png" id="5_tn317"]
+[ext_resource type="Texture2D" uid="uid://dnv0eb4ox5oie" path="res://art/cube_better.png" id="5_8itgj"]
 [ext_resource type="VideoStream" uid="uid://bbngut805iuh" path="res://resources/ScreenRecording_12-18-2026 16-43-18_1 (1).ogv" id="5_y16t7"]
 [ext_resource type="LabelSettings" uid="uid://cy4kqb018ears" path="res://resources/LabelDefault.tres" id="6_y16t7"]
 
@@ -29,15 +29,8 @@ visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1354601927]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1207183695]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.84104, 0.84104, 0.84103996, 1)
-
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=82396068]
+modulate = Color(0.91690785, 0.91690785, 0.91690785, 1)
 texture_repeat = 2
 material = SubResource("ShaderMaterial_0bu2l")
 anchors_preset = 15
@@ -49,7 +42,7 @@ offset_bottom = 2706.9998
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("5_tn317")
+texture = ExtResource("5_8itgj")
 stretch_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1161347462]
@@ -127,6 +120,7 @@ size_flags_horizontal = 0
 text = "credits"
 
 [node name="Settings Button" type="Button" parent="CanvasLayer/MarginContainer/VB/HBoxContainer/VBoxContainer" unique_id=1907026469]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Settings

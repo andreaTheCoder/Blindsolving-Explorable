@@ -8,7 +8,7 @@ class_name Card
 
 func _ready() -> void:
 	if self_position == 0:
-		color_rect.color = Color.TURQUOISE
+		color_rect.color = Color.CORNFLOWER_BLUE
 
 
 func _on_color_rect_gui_input(event: InputEvent) -> void:
