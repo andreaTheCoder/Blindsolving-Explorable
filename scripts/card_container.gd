@@ -16,8 +16,8 @@ var selected_card_position : int
 var number_of_moves : int
 var is_solved : bool
 var is_blind : bool
-var default_color : Color = Color.BLACK
-var selection_color : Color = Color.DARK_GREEN
+var default_color : Color = colors.SECONDARY
+var selection_color : Color = colors.SELECTION
 
 
 func _ready() -> void:
@@ -115,7 +115,7 @@ func spawn_cards() -> void:
 		var new_card : Node = CARD.instantiate()
 		new_card.name = str(i)
 		new_card.self_position = i
-		new_card.color_rect.color = default_color
+		change_panel_color(new_card, default_color)
 		card_array.append(new_card)
 		add_child(card_array[i])
 func spawn_labels() -> void:
@@ -128,6 +128,10 @@ func spawn_labels() -> void:
 		new_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		new_label.size_flags_vertical = Control.SIZE_EXPAND
 		add_child(new_label)
+func change_panel_color(card : Node, color : Color) -> void:
+	var style := card.panel.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	style.bg_color = color
+	card.panel.add_theme_stylebox_override("panel", style)
 
 
 func set_card_numbers() -> void:
@@ -154,8 +158,9 @@ func select(card_position : int) -> void:
 	AudioPlayer.play_sfx(SFX.SOUND_EFFECT_TYPES.SELECT_CARD)
 
 	if not selected_card_position == number_of_cards:
-		card_array[selected_card_position].color_rect.color = default_color
-	card_array[card_position].color_rect.color = selection_color
+		change_panel_color(card_array[selected_card_position], default_color)
+	
+	change_panel_color(card_array[card_position], selection_color)
 	selected_card_position = card_position
 	swap_button.disabled = false
 func swap() -> void:
@@ -164,7 +169,8 @@ func swap() -> void:
 	card_number_array[0] = card_number_array[selected_card_position]
 	card_number_array[selected_card_position] = card_zero
 	set_card_numbers()
-	card_array[selected_card_position].color_rect.color = default_color
+	
+	change_panel_color(card_array[selected_card_position], default_color)
 	selected_card_position = number_of_cards
 	number_of_moves += 1
 	finish_check(true)
@@ -178,7 +184,7 @@ func reset() -> void:
 	set_card_numbers()
 func shuffle() -> void:
 	if not selected_card_position == number_of_cards:
-		card_array[selected_card_position].color_rect.color = default_color
+		change_panel_color(card_array[selected_card_position], default_color)
 	spawn_the_everything(false)
 func blind() -> void:
 	is_blind = not is_blind

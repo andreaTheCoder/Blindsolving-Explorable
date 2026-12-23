@@ -10,7 +10,7 @@ offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Card + Label Container" type="GridContainer" parent="." unique_id=32979069 node_paths=PackedStringArray("move_count_label", "h_box_container", "shuffle_button", "reset_button", "swap_button", "hide_button")]
+[node name="Card + Label Container" type="GridContainer" parent="." unique_id=32979069 node_paths=PackedStringArray("move_count_label", "swap_button", "h_box_container")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -27,11 +27,8 @@ columns = 5
 script = ExtResource("1_mejnq")
 cycle_type = 1
 move_count_label = NodePath("../Move Count Label")
-h_box_container = NodePath("../HBoxContainer")
-shuffle_button = NodePath("../HBoxContainer/Shuffle Button")
-reset_button = NodePath("../HBoxContainer/Reset Button")
 swap_button = NodePath("../HBoxContainer/Swap!")
-hide_button = NodePath("../HBoxContainer/Hide Button")
+h_box_container = NodePath("../HBoxContainer")
 
 [node name="Move Count Label" type="Label" parent="." unique_id=442745705]
 layout_mode = 1
