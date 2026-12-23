@@ -115,6 +115,7 @@ func spawn_cards() -> void:
 		var new_card : Node = CARD.instantiate()
 		new_card.name = str(i)
 		new_card.self_position = i
+		new_card.color_rect.color = default_color
 		card_array.append(new_card)
 		add_child(card_array[i])
 func spawn_labels() -> void:
