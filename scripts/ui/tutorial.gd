@@ -22,6 +22,7 @@ var tutorial_data : Array = [
 	{
 		"text" : "Try to put these cards in number order with swaps. You are limited to swapping cards with the A position.",
 		"cards" : [4, 1, 0, 2, 3],
+		"hide" : ["blind", "shuffle", "letters"],
 	}
 ]
 
@@ -50,6 +51,7 @@ func spawn_things(index : int) -> void:
 		CARD_PANEL.preset_card_array = tutorial_data[index]["cards"]
 		CARD_PANEL.spawn_the_everything(false)
 		next_button.disabled = true
+		EventBus.Hide_Card_Items.emit(tutorial_data[index]["hide"])
 	if tutorial_data[index].has("img1"):
 		texture_rect_1.texture = tutorial_data[index]["img1"]
 	if tutorial_data[index].has("img2"):

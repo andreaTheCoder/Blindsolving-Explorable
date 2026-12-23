@@ -5,6 +5,7 @@ extends GridContainer
 @export var move_count_label: Label
 @export var swap_button: Button
 @export var preset_card_array : Array = []
+@export var h_box_container: HBoxContainer
 
 const CARD = preload("res://scenes/card.tscn")
 
@@ -22,12 +23,29 @@ var selection_color : Color = Color.DARK_GREEN
 func _ready() -> void:
 	EventBus.Card_Switch.connect(change_card_selection)
 	EventBus.Swap_Type_Changed.connect(change_swap_type)
+	EventBus.Hide_Card_Items.connect(hide_shtuffs)
 	columns = number_of_cards
-	spawn_the_everything(true)
+	spawn_the_everything()
 	change_swap_type()
 
 
-func spawn_the_everything(spawn_items : bool) -> void:
+func hide_shtuffs(items_to_hide : Array) -> void:
+	if items_to_hide.has("blind"):
+		h_box_container.get_child(3).hide()
+	if items_to_hide.has("shuffle"):
+		h_box_container.get_child(0).hide()
+	if items_to_hide.has("reset"):
+		h_box_container.get_child(1).hide()
+	if items_to_hide.has("swap"):
+		h_box_container.get_child(2).hide()
+	if items_to_hide.has("letters"):
+		var card_count : int = int(float(self.get_child_count())/2)
+		for i in card_count:
+			self.get_child(i + card_count).hide()
+			
+
+
+func spawn_the_everything(spawn_items : bool = true) -> void:
 	is_blind = false
 	is_solved = false
 	move_count_label.text = ""
@@ -35,6 +53,11 @@ func spawn_the_everything(spawn_items : bool) -> void:
 	card_number_array = []
 	default_card_number_array = []
 	selected_card_position = number_of_cards
+	for i in h_box_container.get_child_count():
+		h_box_container.get_child(i).show()
+	var card_count : int = int(float(self.get_child_count())/2)
+	for i in card_count:
+		self.get_child(i + card_count).show()
 	if preset_card_array.size() == number_of_cards:
 		for_i_in_number_of_cards_append(default_card_number_array, preset_card_array)
 		for_i_in_number_of_cards_append(card_number_array, preset_card_array)
