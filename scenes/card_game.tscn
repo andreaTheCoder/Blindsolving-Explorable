@@ -43,7 +43,7 @@ offset_right = 352.0
 offset_bottom = -183.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "If you see this, punch the air and say cowabunga :D"
+text = "If you see this, do a clap and a half, and say \"I don't like sand, it's coarse, rought, and gets everwhere\" :D"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1988487565]
