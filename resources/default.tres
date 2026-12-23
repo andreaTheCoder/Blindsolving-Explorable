@@ -2,12 +2,15 @@
 
 [ext_resource type="FontFile" uid="uid://bya25yvbeg1c8" path="res://resources/PlaypenSansThai-VariableFont_wght.ttf" id="1_i71n2"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4lcpb"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w8kfh"]
 bg_color = Color(1, 1, 1, 1)
 
 [resource]
 default_font_size = 32
 Button/fonts/font = ExtResource("1_i71n2")
+Button/styles/normal = SubResource("StyleBoxFlat_4lcpb")
 Label/colors/font_color = Color(0, 0, 0, 1)
 Label/font_sizes/font_size = 32
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_w8kfh")

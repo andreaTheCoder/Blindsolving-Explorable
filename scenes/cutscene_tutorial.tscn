@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://bbjovh6gli8wl"]
 
 [ext_resource type="Script" uid="uid://dl6fsltd4e43y" path="res://scripts/ui/tutorial.gd" id="1_a6fc2"]
+[ext_resource type="Script" uid="uid://bfy0lyrqxy84g" path="res://scenes/cute_paper.gd" id="2_4lcpb"]
 [ext_resource type="PackedScene" uid="uid://b3olxwkutk1i3" path="res://scenes/typewriter_label.tscn" id="2_a6fc2"]
 [ext_resource type="PackedScene" uid="uid://cks3rmodi5gl2" path="res://scenes/card_game.tscn" id="3_4lcpb"]
+[ext_resource type="Texture2D" uid="uid://by5oenm542u56" path="res://art/paper1.png" id="3_m36dy"]
+[ext_resource type="Texture2D" uid="uid://dsrf1elhttcln" path="res://art/paper2.png" id="4_y5afo"]
+[ext_resource type="Texture2D" uid="uid://coso8p7gjkey1" path="res://art/paper3.png" id="5_8neqf"]
 
 [node name="Tutorial" type="Node2D" unique_id=965549165 node_paths=PackedStringArray("yap_label", "next_button", "card_game", "texture_rect_1", "texture_rect_2")]
 script = ExtResource("1_a6fc2")
@@ -13,6 +17,20 @@ texture_rect_1 = NodePath("CanvasLayer/Control/Image HBox/TextureRect1")
 texture_rect_2 = NodePath("CanvasLayer/Control/Image HBox/TextureRect2")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1232120192]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1300112972 node_paths=PackedStringArray("timer")]
+modulate = Color(1, 1, 1, 0.16862746)
+offset_left = -198.0
+offset_top = -51.0
+offset_right = 1280.0
+offset_bottom = 720.0
+flip_v = true
+script = ExtResource("2_4lcpb")
+papers = Array[Texture]([ExtResource("3_m36dy"), ExtResource("4_y5afo"), ExtResource("5_8neqf")])
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/TextureRect" unique_id=477119900]
+wait_time = 0.7
 
 [node name="Card Game" parent="CanvasLayer" unique_id=296895715 instance=ExtResource("3_4lcpb")]
 visible = false
@@ -76,4 +94,5 @@ layout_mode = 2
 mouse_filter = 2
 expand_mode = 3
 
+[connection signal="timeout" from="CanvasLayer/TextureRect/Timer" to="CanvasLayer/TextureRect" method="_on_timer_timeout"]
 [connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer/NextButton" to="." method="goToNextSlide"]
